@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+*.log
+.railpilot-backups/
+.vercel/
+.env*
+RailPilot-backup*.json
+docs/verification.md
