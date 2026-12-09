@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Activity, ArrowRight, Check, ChevronDown, ChevronUp, CircleStop, Ellipsis, Footprints, MapPin, SlidersHorizontal, TrainFront } from 'lucide-react'
+import { Activity, AlertTriangle, ArrowRight, Check, ChevronDown, ChevronUp, CircleStop, Clock3, Ellipsis, Footprints, MapPin, Radio, SlidersHorizontal, TrainFront } from 'lucide-react'
 import { arrival, broken, first, rail, transfers, type Leg } from './domain.ts'
 import { Platform, TrainLeg } from './JourneyDetails.tsx'
 import { Alternatives, branchAvailable, Disruption, failureTitle, Monitor, type ChooseRoute } from './JourneyOverview.tsx'
@@ -41,6 +41,8 @@ function LiveTrain({ leg, progress, now }: { leg: Leg; progress: Progress; now: 
     <div className="live-card-header">
       <div className="live-phase"><Activity size={15} />{t(phase)}</div>
       <span className={invalid ? 'tag danger' : ticketAlert || delay > 0 ? 'tag warning' : 'tag good'}>
+        {invalid || ticketAlert ? <AlertTriangle size={13} aria-hidden /> :
+          delay > 0 || !leg.realtime ? <Clock3 size={13} aria-hidden /> : <Radio size={13} aria-hidden />}
         {delay > 0 && !progress.missed && !invalid && !ticketAlert ? t('delay', { count: delay }) :
           t(progress.missed ? 'reportedMissed' : invalid ? 'cancelled' : ticketAlert ? 'ticketReview' : leg.realtime ? 'liveUpdate' : 'timetable')}
       </span>

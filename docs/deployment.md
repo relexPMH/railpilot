@@ -34,4 +34,4 @@ Hobby 用于个人非商业项目。Transitous 允许轻量、非商业、开源
 
 ## 数据和图标归属
 
-德国城市索引由 GeoNames 的城市和替代名称数据筛选、合并生成，派生索引继续按 CC BY 4.0 使用。根目录的应用代码许可证不覆盖铁路数据或 GeoNames 数据。桌面图标使用原有的 Lucide TrainFront 图形和 RailPilot 配色。 [GeoNames 导出](https://www.geonames.org/export/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Transitous 数据来源](https://transitous.org/sources/) · [Lucide 许可证](https://lucide.dev/license)
+德国城市索引由 GeoNames 的城市和替代名称数据筛选、合并生成，派生索引继续按 CC BY 4.0 使用。根目录的应用代码许可证不覆盖铁路数据或 GeoNames 数据。桌面图标使用 RailPilot 的分岔轨标识，界面功能图标使用 Lucide。 [GeoNames 导出](https://www.geonames.org/export/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Transitous 数据来源](https://transitous.org/sources/) · [Lucide 许可证](https://lucide.dev/license)

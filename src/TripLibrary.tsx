@@ -27,7 +27,7 @@ export function TripLibrary({ trips, activeKey, open, onSearch, onRemove }: {
         const start = first(scheduled).start
         const end = arrival(scheduled)
         const active = activeKey === journeyKey(route)
-        return <article className="library-card panel" key={item.id}>
+        return <article className={active ? 'library-card panel is-active' : 'library-card panel'} key={item.id}>
           <button type="button" className="library-open" onClick={() => open(item.id)} aria-label={t('viewRoute', { from: route.origin.name, to: route.destination.name })}>
             <span className="library-date"><CalendarDays size={15} />{date(start)}{active && <span className="tag good">{t('tracking')}</span>}</span>
             <span className="library-route"><b>{route.origin.name}</b><ArrowRight size={15} /><b>{route.destination.name}</b></span>

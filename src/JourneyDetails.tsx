@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDown, ArrowRight, TrainFront } from 'lucide-react'
+import { AlertTriangle, ArrowDown, ArrowRight, CircleX, Clock3, Radio, TrainFront } from 'lucide-react'
 import { arrival, broken, rail, transfers, type Journey, type Leg } from './domain.ts'
 import { ticketIssue } from './ticketPolicy.ts'
 import { usePreferences } from './PreferencesProvider.tsx'
@@ -24,6 +24,8 @@ export function TrainLeg({ leg }: { leg: Leg }) {
       {leg.operator && <span className="muted">{leg.operator}</span>}
       {leg.headsign && <span className="headsign"><ArrowRight size={13} />{leg.headsign}</span>}
       <span className={broken(leg) || ticketAlert ? 'tag danger' : delay > 0 ? 'tag warning' : 'tag'}>
+        {broken(leg) ? <CircleX size={13} aria-hidden /> : ticketAlert ? <AlertTriangle size={13} aria-hidden /> :
+          delay > 0 || !leg.realtime ? <Clock3 size={13} aria-hidden /> : <Radio size={13} aria-hidden />}
         {broken(leg) ? t('cancelled') : ticketAlert ? t('ticketReview') : delay > 0 ? t('delay', { count: delay }) : t(leg.realtime ? 'liveUpdate' : 'timetable')}
       </span>
     </div>

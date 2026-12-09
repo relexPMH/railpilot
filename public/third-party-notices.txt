@@ -1,4 +1,4 @@
-RailPilot icon artwork is based on the Lucide TrainFront icon.
+RailPilot uses Lucide for interface icons.
 
 ISC License
 

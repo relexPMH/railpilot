@@ -1,6 +1,7 @@
+import './style.css'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowDownUp, ArrowRight, Bookmark, CalendarDays, Check, CircleAlert, Clock3, LoaderCircle, MapPin, Moon, Route, Search, Settings, Sun, TrainFront, X } from 'lucide-react'
+import { Activity, ArrowDownUp, ArrowRight, Bookmark, CalendarDays, Check, CircleAlert, Clock3, LoaderCircle, Moon, Route, Search, Settings2, Sun, TrainFront, X } from 'lucide-react'
 import { arrival, feasible } from './domain.ts'
 import { BottomSheet } from './BottomSheet.tsx'
 import { ItinerarySession } from './ItinerarySession.tsx'
@@ -17,7 +18,7 @@ import { AppError, messageFor, type MessageKey } from './messages.ts'
 import { importLocalBackup, parseLocalBackup } from './localBackup.ts'
 import { preferencesKey } from './preferences.ts'
 import { useOnline, usePwaUpdate } from './usePwa.ts'
-import './style.css'
+import { BrandStartup } from './BrandStartup.tsx'
 
 const screens = ['search', 'overview', 'trips', 'live', 'live/details', 'settings'] as const
 type Screen = (typeof screens)[number] | `trip/${string}`
@@ -227,7 +228,7 @@ function App() {
   }
   return <div className="shell">
     <header className="top"><div className="top-inner">
-      <div className="brand"><div className="brand-icon"><TrainFront size={21} /></div><strong>RailPilot</strong></div>
+      <div className="brand"><img className="brand-icon" src="/icons/railpilot-1.5.svg" width={32} height={32} alt="" /><strong>RailPilot</strong></div>
       <button className="icon-btn" type="button" title={t(theme === 'dark' ? 'light' : 'dark')} aria-label={t(theme === 'dark' ? 'light' : 'dark')}
         onClick={() => change({ appearance: theme === 'dark' ? 'light' : 'dark' })}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={18} />}</button>
     </div></header>
@@ -238,13 +239,10 @@ function App() {
       </div>}
       {screen === 'search' && <div className="search-screen">
       <section className="intro" aria-labelledby="headline">
-        <div className="track-art" aria-hidden="true"><i /><i /><i /><b /><b /><b /></div>
-        <div className="eyebrow"><MapPin size={15} />Deutschlandticket</div>
         <h1 id="headline">{t('headline')}</h1>
         <p>{t('intro')}</p>
       </section>
       <form className="planner panel" onSubmit={search} noValidate>
-        <div className="section-title"><Route size={21} /><h2>{t('search')}</h2></div>
         <div className="station-row">
           <StationInput id="origin" label={t('origin')} placeholder={t('stationExample', { station: 'Berlin Hbf' })} field={origin} onChange={setOrigin} />
           <button type="button" className="icon-btn swap" title={t('swap')} aria-label={t('swap')}
@@ -259,10 +257,11 @@ function App() {
           <button className="primary" type="submit" disabled={busy || !online}>{busy ? <LoaderCircle className="spin" size={19} /> : <Search size={19} />}
             {t(busy ? 'searching' : 'searchRoutes')}<ArrowRight size={18} /></button>
         </div>
-        <div className="mode-note"><TrainFront size={15} /><span>{t('eligibleRail')}</span><div><b>RE</b><b>RB</b><b>S-Bahn</b><b>IRE</b><b>MEX</b><b>RRX</b></div></div>
+        <div className="mode-note"><Check size={17} /><div><strong>Deutschlandticket</strong><span>{t('eligibleRail')}</span></div></div>
         {error && <p className="error" role="alert">{messageFor(t, error)}</p>}
       </form>
-      {history.length > 0 && <section className="recent-searches panel">
+      {busy && <div className="route-skeleton panel" aria-hidden="true"><i /><i /><i /></div>}
+      {history.length > 0 && <section className="recent-searches">
         <h2>{t('recent')}</h2>
         {history.map(entry => <button key={entry.key} type="button" className="secondary-button"
           aria-label={t('reuse', { from: entry.origin.name, to: entry.destination.name })} onClick={() => reuse(entry)}>
@@ -313,11 +312,12 @@ function App() {
     <nav className="bottom-nav" aria-label={t('nav')}>
       <div>
         {([
-          ['search', Search], ['overview', Route], ['trips', Bookmark], ['live', Activity], ['settings', Settings],
-        ] as const).map(([id, Icon]) => <a key={id} href={`#${id}`} aria-current={screen === id ||
+          ['search', Search, 'navSearch'], ['overview', Route, 'navOverview'], ['trips', Bookmark, 'trips'],
+          ['live', Activity, 'navLive'], ['settings', Settings2, 'settings'],
+        ] as const).map(([id, Icon, label]) => <a key={id} href={`#${id}`} aria-label={t(id)} aria-current={screen === id ||
           (id === 'trips' && savedId) || (id === 'live' && screen === 'live/details') ? 'page' : undefined}
           onClick={e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); navigate(id) } }}>
-          <Icon size={20} /><span>{t(id)}</span>{id === 'live' && active && <i aria-hidden="true" />}
+          <Icon size={19} strokeWidth={1.75} /><span>{t(label)}</span>{id === 'live' && active && <i aria-hidden="true" />}
         </a>)}
       </div>
     </nav>
@@ -345,4 +345,4 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')!).render(<PreferencesProvider><App /></PreferencesProvider>)
+createRoot(document.getElementById('root')!).render(<PreferencesProvider><App /><BrandStartup /></PreferencesProvider>)

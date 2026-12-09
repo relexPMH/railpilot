@@ -95,9 +95,14 @@ export function JourneyOverview({ route, guide, choose, notice, title, start, sa
       <div className="journey-heading">
         <div><span className={failure ? 'tag danger' : 'tag good'}>{failure ? <AlertTriangle size={14} /> : <Check size={14} />}{t(failure ? 'routeAffected' : 'mainRoute')}</span>
           <h3>{route.origin.name} <ArrowRight size={17} /> {route.destination.name}</h3>
-          <p>{day(first(journey).start)} · {duration(end - first(journey).start)} · {transfers(trains.length - 1)}</p>
+          <p>{duration(end - first(journey).start)} · {transfers(trains.length - 1)}</p>
         </div>
-        <div className="eta"><span>{t(failure ? 'originalEta' : 'eta')}</span><strong>{clock(end)}</strong><small>{day(end)}</small></div>
+        <div className="eta"><span>{t(failure ? 'originalEta' : 'departAndArrive')}</span>
+          <strong aria-label={t('departArrive', { start: clock(first(journey).start), end: clock(end) })}>
+            {clock(first(journey).start)} → {clock(end)}
+          </strong>
+          <small>{day(first(journey).start)}{day(first(journey).start) !== day(end) && ` → ${day(end)}`}</small>
+        </div>
       </div>
       <div className={save ? 'overview-actions save-actions' : 'overview-actions'}>
         <button className="primary" type="button" onClick={start.onClick} disabled={start.disabled}>

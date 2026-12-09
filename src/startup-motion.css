@@ -1,0 +1,21 @@
+.brand-startup {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  z-index: 20;
+  pointer-events: none;
+  opacity: calc(1 - var(--home));
+}
+.brand-startup svg { width: min(94vw, 500px); max-height: 100%; }
+.startup-tile { fill: #125842; opacity: var(--tile); }
+.startup-lines { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: var(--rail-weight); }
+.startup-route-main { stroke: var(--green); opacity: var(--main-ink); stroke-dasharray: var(--main-tip) 2; }
+.startup-route-branch { stroke: var(--startup-branch, #b7d78d); opacity: var(--branch-ink); stroke-dasharray: var(--branch-tip) 2; }
+:root[data-theme=light] { --startup-branch: #729b46; }
+.startup-logo-main { stroke: #e8f7ed; opacity: var(--mark-ink); stroke-dasharray: var(--main-tip) 2; }
+.startup-logo-branch { stroke: #bbdf83; opacity: var(--mark-ink); stroke-dasharray: var(--branch-tip) 2; }
+.startup-wordmark { fill: var(--text); font-size: 27px; font-weight: 720; letter-spacing: -.06em; opacity: var(--word); }
+@media (prefers-reduced-motion: reduce) { .brand-startup { display: none; } }
+:root[data-motion=off] .brand-startup { display: none; }

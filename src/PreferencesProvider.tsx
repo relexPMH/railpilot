@@ -84,7 +84,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language
     document.documentElement.dataset.theme = theme
     document.documentElement.dataset.motion = preferences.animations ? 'on' : 'off'
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131b17' : '#f9fbf8')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#19231f' : '#f3f6f2')
     document.title = `RailPilot · ${formatting.t('headline')}`
   }, [language, theme, preferences.animations, formatting])
 

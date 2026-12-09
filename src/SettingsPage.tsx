@@ -58,7 +58,7 @@ export function SettingsPage({ clearHistory, clearTrips, importBackup }: {
         </select>
       </label>
       <Toggle id="animations" label="interfaceMotion" checked={preferences.animations} onChange={animations => change({ animations })} />
-      <Toggle id="startup-animation" label="startupMotion" help="reservedHelp" checked={preferences.startupAnimation}
+      <Toggle id="startup-animation" label="startupMotion" help="startupHelp" checked={preferences.startupAnimation}
         onChange={startupAnimation => change({ startupAnimation })} />
     </Section>
     <Section title={t('tripSettings')} icon={<TrainFront size={19} />}>
